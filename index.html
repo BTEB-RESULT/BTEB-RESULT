@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIPLOMA RESULT ZONE BTEB</title>
+    <style>
+        /* CSS code aage-er motoi thakbe */
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .container { background-color: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); width: 100%; max-width: 450px; }
+        h1 { text-align: center; color: #007bff; border-bottom: 2px solid #007bff; padding-bottom: 10px; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #333; }
+        input[type="text"] { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; transition: background-color 0.3s; }
+        button:hover { background-color: #218838; }
+        #result-container { display: none; margin-top: 20px; padding: 20px; border: 2px solid #dc3545; background-color: #fff3f3; border-radius: 5px; }
+        .result-heading { text-align: center; color: #dc3545; font-size: 24px; margin-bottom: 15px; }
+        .prank-text { font-size: 18px; color: #333; line-height: 1.6; text-align: center; }
+        .error { color: #dc3545; text-align: center; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>DIPLOMA RESULT ZONE BTEB</h1>
+        <form id="result-form">
+            <div class="form-group">
+                <label for="roll">Roll No:</label>
+                <input type="text" id="roll" placeholder="Roll Number din" required>
+            </div>
+            <div class="form-group">
+                <label for="reg">Registration No:</label>
+                <input type="text" id="reg" placeholder="Registration Number din" required>
+            </div>
+            <button type="submit">Result Dekhun</button>
+            <p id="error-message" class="error"></p>
+        </form>
+
+        <div id="result-container">
+            <h2 class="result-heading">পরীক্ষার ফল - 2025</h2>
+            <div class="prank-text">
+                </div>
+            <p style="text-align: center; margin-top: 20px; font-size: 14px; color: #6c757d;">*(Note: Cap niyo na dekha hotse 26 tarikh a bash niye ©Bulet .)*</p>
+        </div>
+    </div>
+    
+    <script>
+        // Apni je text-ta dekhte chan, sheta ei variable er modhye likhben.
+        // Roll o Reg No. shathe dynamically dekhabe.
+        const prankResultText = `
+            <p><strong>Roll No:</strong> <span id="displayed-roll"></span></p>
+            <p><strong>Registration No:</strong> <span id="displayed-reg"></span></p>
+            <hr>
+            <p style="font-size: 20px; color: #007bff; font-weight: bold;">অভিনন্দন! তুমি বিশাল পাশ করেছো!</p>
+            <p>তোমার ফল দেখে সবাই অবাক! তোমার রেজাল্ট এতো ভালো যে বোর্ড কর্তৃপক্ষ রেজাল্ট ছাপাতে ভুল করে ফেলেছে!</p>
+            <p style="color: red;">প্রকৃতপক্ষে, এই রেজাল্টটি একটি **PRANK**। </p>
+            <p style="margin-top: 15px;">**বিঃদ্রঃ: চিন্তা করো না! আসল রেজাল্ট খুব ভালো হবে!**
+                TORA MURI KHA (PORASHONA KOREK)
+            </p>
+        `;
+
+        document.getElementById('result-form').addEventListener('submit', function(e) {
+            e.preventDefault(); // Form submit kora bondho korbe
+
+            const rollInput = document.getElementById('roll').value.trim();
+            const regInput = document.getElementById('reg').value.trim();
+            const resultContainer = document.getElementById('result-container');
+            const prankTextView = resultContainer.querySelector('.prank-text');
+            const errorMessage = document.getElementById('error-message');
+
+            // Shob jaiga gulo clear kora
+            resultContainer.style.display = 'none';
+            errorMessage.textContent = '';
+            prankTextView.innerHTML = '';
+            
+            // Notun logic: Shudhu matro check kora hobe Roll o Reg No blank ache ki na.
+            if (rollInput !== "" && regInput !== "") {
+                // Jodi Roll o Reg No blank na thake (mane jekono kicchhu dewa thake)
+                
+                // Result text-ta set kora
+                prankTextView.innerHTML = prankResultText;
+                
+                // User je Roll o Reg diyeche, seta result page-e dekhiye dewa
+                prankTextView.querySelector('#displayed-roll').textContent = rollInput;
+                prankTextView.querySelector('#displayed-reg').textContent = regInput;
+
+                resultContainer.style.display = 'block';
+                document.getElementById('result-form').style.display = 'none'; // Form lukie dewa
+            } else {
+                // Jodi Roll o Reg No blank thake.
+                errorMessage.textContent = "Roll No. এবং Registration No. দুটোই দিতে হবে।";
+            }
+        });
+    </script>
+</body>
+</html>
